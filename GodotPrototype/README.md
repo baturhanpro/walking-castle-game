@@ -6,7 +6,7 @@ The current prototype targets **Godot 4 + GDScript**. It uses the original stabl
 
 Open `GodotPrototype/project.godot` in Godot 4 and press **F5** (the main scene is configured), or run `scenes/main.tscn` directly with **F6**. The scene builds a responsive Control-based UI at runtime; no imported assets are required. Select a matching pair and choose **Seçilenleri birleştir** to advance. Progress is saved under `user://walking_castle_progress.json`; **İlerlemeyi sıfırla** restarts the first chapter. Flight assistance is saved separately under `user://walking_castle_flight.cfg`.
 
-The default viewport is portrait-first, but orientation is not locked. A centered width-capped panel adapts to tablet landscape and scrolls on short/mobile displays.
+The default viewport is 390 × 844 portrait-first, but orientation is not locked. Story and puzzle sections stack on narrow screens; tablet landscape expands the viewport and places them side by side in a centered width-capped panel with 16 px phone gutters. The page scrolls on short/mobile displays, and the merge board uses two touch-sized columns on phones versus three on wider screens.
 
 ## Validation
 
@@ -15,6 +15,7 @@ The dependency-free GDScript smoke test covers the content contract, merge compl
 ```powershell
 $godot = 'C:\path\to\Godot_v4-stable_win64_console.exe'
 & $godot --headless --path GodotPrototype --script res://tests/test_progression.gd
+& $godot --headless --path GodotPrototype --script res://tests/test_ui_layout.gd
 ```
 
 The headless editor import/parse check and a short launch of the main scene use:

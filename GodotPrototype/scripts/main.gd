@@ -21,11 +21,12 @@ var flight_progress := 0.0
 
 var center_panel: CenterContainer
 var panel: PanelContainer
+var chapter_row: BoxContainer
 var story_list: VBoxContainer
 var puzzle_view: VBoxContainer
 var puzzle_title: Label
 var puzzle_instructions: Label
-var board_row: HBoxContainer
+var board_row: GridContainer
 var merge_button: Button
 var status_label: Label
 var reward_label: Label
@@ -51,7 +52,8 @@ func _ready() -> void:
 	_load_flight_preference()
 	_build_ui()
 	_refresh_view()
-	get_viewport().size_changed.connect(_update_responsive_width)
+	get_window().size_changed.connect(_on_window_size_changed)
+	_on_window_size_changed()
 
 func _process(delta: float) -> void:
 	if auto_flight:
@@ -111,18 +113,21 @@ func _build_ui() -> void:
 	add_child(scroll)
 
 	center_panel = CenterContainer.new()
-	center_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	center_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center_panel)
 
 	panel = PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	center_panel.add_child(panel)
 	_update_responsive_width()
 
 	var margin := MarginContainer.new()
-	for side in ["margin_left", "margin_top", "margin_right", "margin_bottom"]:
-		margin.add_theme_constant_override(side, 20)
+	margin.add_theme_constant_override("margin_left", 10)
+	margin.add_theme_constant_override("margin_top", 16)
+	margin.add_theme_constant_override("margin_right", 10)
+	margin.add_theme_constant_override("margin_bottom", 16)
 	panel.add_child(margin)
 
 	var content := VBoxContainer.new()
@@ -136,21 +141,33 @@ func _build_ui() -> void:
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(subtitle)
 
-	content.add_child(_make_label("ui.story_heading", 21, Color("#f0d9a8"), true))
+	chapter_row = BoxContainer.new()
+	chapter_row.add_theme_constant_override("separation", 20)
+	content.add_child(chapter_row)
+
+	var story_column := VBoxContainer.new()
+	story_column.add_theme_constant_override("separation", 8)
+	story_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	chapter_row.add_child(story_column)
+	story_column.add_child(_make_label("ui.story_heading", 21, Color("#f0d9a8"), true))
 	story_list = VBoxContainer.new()
 	story_list.add_theme_constant_override("separation", 8)
-	content.add_child(story_list)
+	story_column.add_child(story_list)
 
-	content.add_child(_make_label("ui.puzzle_heading", 21, Color("#f0d9a8"), true))
+	var puzzle_column := VBoxContainer.new()
+	puzzle_column.add_theme_constant_override("separation", 8)
+	puzzle_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	chapter_row.add_child(puzzle_column)
+	puzzle_column.add_child(_make_label("ui.puzzle_heading", 21, Color("#f0d9a8"), true))
 	puzzle_view = VBoxContainer.new()
 	puzzle_view.add_theme_constant_override("separation", 10)
-	content.add_child(puzzle_view)
+	puzzle_column.add_child(puzzle_view)
 
 	puzzle_title = _make_label("", 19, Color("#f4ead4"), true)
 	puzzle_view.add_child(puzzle_title)
 	puzzle_instructions = _make_label("", 15, Color("#d1d8dc"))
 	puzzle_view.add_child(puzzle_instructions)
-	board_row = HBoxContainer.new()
+	board_row = GridContainer.new()
 	board_row.add_theme_constant_override("separation", 8)
 	puzzle_view.add_child(board_row)
 	merge_button = _make_button("ui.merge", 50)
@@ -188,6 +205,7 @@ func _build_ui() -> void:
 	var reset_button := _make_button("ui.reset", 46)
 	reset_button.pressed.connect(_on_reset_pressed)
 	content.add_child(reset_button)
+	_update_responsive_width()
 
 func _refresh_view() -> void:
 	if story_list == null:
@@ -233,7 +251,7 @@ func _refresh_view() -> void:
 		cell_button.text = "—" if item_id.is_empty() else _translate(item_id)
 		if puzzle_session.is_selected(index):
 			cell_button.text = "◆ " + cell_button.text
-		cell_button.custom_minimum_size = Vector2(0, 72)
+		cell_button.custom_minimum_size = Vector2(0, 76)
 		cell_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cell_button.pressed.connect(_on_cell_pressed.bind(index))
 		board_row.add_child(cell_button)
@@ -320,9 +338,23 @@ func _update_responsive_width() -> void:
 	if not is_instance_valid(center_panel) or not is_instance_valid(panel):
 		return
 	var viewport_width := get_viewport_rect().size.x
-	var target_width := minf(maxf(viewport_width - 24.0, 300.0), 760.0)
+	if OS.get_name() == "Windows":
+		viewport_width = float(get_window().size.x) / maxf(DisplayServer.screen_get_scale(), 1.0)
+	_apply_responsive_layout(viewport_width)
+
+func _on_window_size_changed() -> void:
+	_update_responsive_width()
+
+func _apply_responsive_layout(viewport_width: float) -> void:
+	var wide_layout := viewport_width >= 900.0
+	var horizontal_margin := 32.0 if viewport_width < 480.0 else 40.0
+	var target_width := minf(maxf(viewport_width - horizontal_margin, 240.0), 1120.0 if wide_layout else 760.0)
 	center_panel.custom_minimum_size.x = viewport_width
 	panel.custom_minimum_size.x = target_width
+	if is_instance_valid(chapter_row):
+		chapter_row.vertical = not wide_layout
+	if is_instance_valid(board_row):
+		board_row.columns = 3 if wide_layout else 2
 
 func _make_label(key_or_text: String, font_size: int, color: Color, bold := false) -> Label:
 	var label := Label.new()

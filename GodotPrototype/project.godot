@@ -11,9 +11,10 @@ config/features=PackedStringArray("4.0", "GL Compatibility")
 
 [display]
 
-window/size/viewport_width=412
-window/size/viewport_height=915
+window/size/viewport_width=390
+window/size/viewport_height=844
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [rendering]
 
