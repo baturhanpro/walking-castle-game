@@ -1,0 +1,44 @@
+{
+  "storyBeats": [
+    {
+      "id": "story.windward-gate",
+      "initiallyUnlocked": true,
+      "dialogueKey": "story.windward-gate.dialogue",
+      "objectiveKey": "story.windward-gate.objective",
+      "puzzleId": "puzzle.resonance-shards",
+      "prerequisiteEventIds": []
+    },
+    {
+      "id": "story.lantern-bridge",
+      "initiallyUnlocked": false,
+      "dialogueKey": "story.lantern-bridge.dialogue",
+      "objectiveKey": "story.lantern-bridge.objective",
+      "puzzleId": "puzzle.lantern-wick",
+      "prerequisiteEventIds": ["event.puzzle.resonance-shards.completed"]
+    },
+    {
+      "id": "story.cloud-observatory",
+      "initiallyUnlocked": false,
+      "dialogueKey": "story.cloud-observatory.dialogue",
+      "objectiveKey": "story.cloud-observatory.objective",
+      "puzzleId": "puzzle.starglass-signal",
+      "prerequisiteEventIds": ["event.puzzle.lantern-wick.completed"]
+    },
+    {
+      "id": "story.sky-garden",
+      "initiallyUnlocked": false,
+      "dialogueKey": "story.sky-garden.dialogue",
+      "objectiveKey": "story.sky-garden.objective",
+      "puzzleId": "puzzle.seed-vessel",
+      "prerequisiteEventIds": ["event.puzzle.starglass-signal.completed"]
+    },
+    {
+      "id": "story.first-light",
+      "initiallyUnlocked": false,
+      "dialogueKey": "story.first-light.dialogue",
+      "objectiveKey": "story.first-light.objective",
+      "puzzleId": "",
+      "prerequisiteEventIds": ["event.puzzle.seed-vessel.completed"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "puzzles": [
+    {
+      "id": "puzzle.resonance-shards",
+      "titleKey": "puzzle.resonance-shards.title",
+      "instructionsKey": "puzzle.resonance-shards.instructions",
+      "prerequisiteStoryBeatId": "story.windward-gate",
+      "completionEventId": "event.puzzle.resonance-shards.completed",
+      "goalItemId": "item.moon-key",
+      "initialBoardItemIds": ["item.echo-shard", "item.echo-shard", ""],
+      "mergeRules": [
+        { "inputA": "item.echo-shard", "inputB": "item.echo-shard", "result": "item.moon-key" }
+      ],
+      "reward": { "currencyId": "reward.moon-coins", "amount": 3 }
+    },
+    {
+      "id": "puzzle.lantern-wick",
+      "titleKey": "puzzle.lantern-wick.title",
+      "instructionsKey": "puzzle.lantern-wick.instructions",
+      "prerequisiteStoryBeatId": "story.lantern-bridge",
+      "completionEventId": "event.puzzle.lantern-wick.completed",
+      "goalItemId": "item.lantern",
+      "initialBoardItemIds": ["item.wick", "item.wick", ""],
+      "mergeRules": [
+        { "inputA": "item.wick", "inputB": "item.wick", "result": "item.lantern" }
+      ],
+      "reward": { "currencyId": "reward.moon-coins", "amount": 2 }
+    },
+    {
+      "id": "puzzle.starglass-signal",
+      "titleKey": "puzzle.starglass-signal.title",
+      "instructionsKey": "puzzle.starglass-signal.instructions",
+      "prerequisiteStoryBeatId": "story.cloud-observatory",
+      "completionEventId": "event.puzzle.starglass-signal.completed",
+      "goalItemId": "item.star-signal",
+      "initialBoardItemIds": ["item.starglass", "item.starglass", ""],
+      "mergeRules": [
+        { "inputA": "item.starglass", "inputB": "item.starglass", "result": "item.star-signal" }
+      ],
+      "reward": { "currencyId": "reward.moon-coins", "amount": 4 }
+    },
+    {
+      "id": "puzzle.seed-vessel",
+      "titleKey": "puzzle.seed-vessel.title",
+      "instructionsKey": "puzzle.seed-vessel.instructions",
+      "prerequisiteStoryBeatId": "story.sky-garden",
+      "completionEventId": "event.puzzle.seed-vessel.completed",
+      "goalItemId": "item.sky-bloom",
+      "initialBoardItemIds": ["item.cloud-seed", "item.cloud-seed", ""],
+      "mergeRules": [
+        { "inputA": "item.cloud-seed", "inputB": "item.cloud-seed", "result": "item.sky-bloom" }
+      ],
+      "reward": { "currencyId": "reward.moon-coins", "amount": 5 }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "WalkingCastle.VerticalSlice.Tests",
+  "references": [
+    "WalkingCastle.VerticalSlice"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
